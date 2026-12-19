@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke test CLI (fence + lua)
+        run: |
+          fencec examples/sample_nfz.geojson --bbox -79.42,43.63,-79.35,43.68 --format fence > /tmp/out.fence
+          head -n 1 /tmp/out.fence | grep -q "QGC WPL 110"
+          fencec examples/sample_nfz.geojson --bbox -79.42,43.63,-79.35,43.68 --format lua > /tmp/out.lua
+          grep -q "local ZONES" /tmp/out.lua

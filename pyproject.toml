@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fencec"
+version = "0.1.0"
+description = "Zero-config, stdlib-only NFZ and geofence compiler for MAVLink (.fence) and ArduPilot Lua."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Brandon Himpfen" }]
+dependencies = []
+
+[project.scripts]
+fencec = "fencec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

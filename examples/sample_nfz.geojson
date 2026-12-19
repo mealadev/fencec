@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ytz_inner",
+        "name": "Inner Harbor Zone",
+        "source": "sample",
+        "category": "airport",
+        "floor_m": 0,
+        "ceiling_m": 150
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-79.4100, 43.6200],
+            [-79.3800, 43.6200],
+            [-79.3800, 43.6450],
+            [-79.4100, 43.6450],
+            [-79.4100, 43.6200]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "downtown_tfr",
+        "name": "Temporary Restriction",
+        "source": "sample",
+        "category": "tfr",
+        "floor_m": 0,
+        "ceiling_m": 300
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [-79.3900, 43.6500],
+              [-79.3700, 43.6500],
+              [-79.3700, 43.6650],
+              [-79.3900, 43.6650],
+              [-79.3900, 43.6500]
+            ]
+          ],
+          [
+            [
+              [-79.2000, 43.7500],
+              [-79.1800, 43.7500],
+              [-79.1800, 43.7650],
+              [-79.2000, 43.7650],
+              [-79.2000, 43.7500]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
